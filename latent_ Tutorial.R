@@ -17,24 +17,6 @@ lapply(1:ncol(data), function(i) {
   levels(data[,i])
 })
 
-## Generate 30 random missing observations
-# Set seed for reproducibility
-set.seed(1234)
-# Define the number of missing cases
-nmiss <- 30
-# Select nmiss rows to transform to NA
-missrow <- sample(1:nrow(data), size = nmiss)
-# Select nmiss columns to transform to NA
-misscol <- sample(1:ncol(data), size = nmiss, replace = TRUE)
-# Loop over possible missingness
-for(i in 1:nmiss) {
-  data[missrow[i], misscol[i]] <- NA
-}
-# Loop over columns to check distribution of data
-lapply(1:ncol(data), function(i) {
-  table(data[,i], useNA="always") |> prop.table() |> round(digits=3)
-})
-
 ### Fit the model: Discrete indicators====
 ## Define that the items are categorical
 item <- rep("multinomial", ncol(data))
@@ -131,20 +113,6 @@ nclasses <- 4
 
 ## Define that the items are continuous
 item <- rep("gaussian", ncol(data))
-
-## Generate 30 random missing observations
-# Set seed for reproducibility
-set.seed(1234)
-# Define the number of missing cases
-nmiss <- 30
-# Select nmiss rows to transform to NA
-missrow <- sample(1:nrow(data), size = nmiss)
-# Select nmiss columns to transform to NA
-misscol <- sample(1:ncol(data), size = nmiss, replace = TRUE)
-# Loop over possible missingness
-for(i in 1:nmiss) {
-  data[missrow[i], misscol[i]] <- NA
-}
 
 ## Fit the Gaussian model to the dataset
 fit <- latent::lca(data = data, item = item, nclasses = nclasses,
